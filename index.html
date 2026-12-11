@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coach prépa</title>
+<meta name="description" content="Programme de préparation physique et mentale sur 6 mois : séances guidées, calendrier, quiz et suivi des progrès.">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prépa">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#efeee8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121310" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/css/c1.css">
+<link rel="stylesheet" href="/css/c2.css">
+<link rel="stylesheet" href="/css/c3.css">
+</head>
+<body>
+<main class="app" id="view" aria-live="polite"><p class="m">Chargement…</p></main>
+
+
+<nav class="tabs" aria-label="Sections">
+<button data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Aujourd'hui</button>
+<button data-tab="cal"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendrier</button>
+<button data-tab="quiz"><svg viewBox="0 0 24 24"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/><circle cx="12" cy="12" r="9"/></svg>Quiz</button>
+<button data-tab="prog"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg>Progrès</button>
+</nav>
+
+<section class="ov" id="run" aria-label="Séance en cours">
+<div class="ovh"><strong id="rt"></strong><button class="x" data-a="rclose" aria-label="Fermer">×</button></div>
+<div class="prog" id="rp"></div><div class="rb" id="rb"></div><div class="acts" id="ra"></div>
+</section>
+<section class="ov" id="qz" aria-label="Quiz">
+<div class="ovh"><strong id="qp"></strong><button class="x" data-a="qclose" aria-label="Fermer">×</button></div>
+<div class="rb" id="qb" style="justify-content:flex-start;text-align:left"></div><div class="acts" id="qa"></div>
+</section>
+<div class="sh" id="sh"><div class="bd" data-a="shclose"></div><div class="pn" role="dialog" aria-modal="true"><button class="x" data-a="shclose" aria-label="Fermer">×</button><div id="sb"></div></div></div>
+<div id="toast" role="status"></div>
+
+<script src="/js/s01.js"></script>
+<script src="/js/s02.js"></script>
+<script src="/js/s03.js"></script>
+<script src="/js/s04.js"></script>
+<script src="/js/s05.js"></script>
+<script src="/js/s06.js"></script>
+<script src="/js/s07.js"></script>
+<script src="/js/s08.js"></script>
+<script src="/js/s09.js"></script>
+<script src="/js/s10.js"></script>
+<script src="/js/s11.js"></script>
+<script src="/js/s12.js"></script>
+
+</body>
+</html>

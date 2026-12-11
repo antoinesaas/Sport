@@ -1,0 +1,16 @@
+{
+ "name": "Coach prépa",
+ "short_name": "Prépa",
+ "description": "Programme de préparation physique et mentale sur 6 mois.",
+ "lang": "fr",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#efeee8",
+ "theme_color": "#efeee8",
+ "icons": [
+  {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+  {"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml"}
+ ]
+}
