@@ -40,10 +40,14 @@ async function saveRunLog(base){const km=pn(F.km),mn=pn(F.min);
  const l={id:uid('r'),type:'run',date:F.date||base.date||today(),km,min:mn,hr:pn(F.hr),elev:pn(F.elev),kcal:F.kcal||null,cad:F.cad||null,elapsed:F.elapsed||null,kind:F.kind||base.kind||'run',src:F.src||'manuel',...base,at:Date.now()};
  if(F.blob){try{await IDB.put('img-'+l.id,F.blob);l.img=true}catch(e){}}put(l);return l}
 const paceOf=r=>r.km&&r.min?r.min/r.km:null;
+const runRow=r=>`<button class="rli" data-a="rundet" data-id="${esc(r.id)}">${r.img?`<img alt="" data-img="${esc(r.id)}">`:`<span class="rph">${esc((KIND[r.kind]||'Course').slice(0,1))}</span>`}<span class="rtx"><b>${r.km!=null?esc(nf(r.km,2))+' km':esc(KIND[r.kind]||'Course')}</b><span>${esc(cap(fmt(r.date)))} · ${esc(KIND[r.kind]||'Course')}</span><span>${r.min?Math.round(r.min)+' min · ':''}${paceOf(r)?pfmt(paceOf(r))+'/km':''}${r.hr?' · '+esc(r.hr)+' bpm':''}</span></span></button>`;
+const runsSorted=()=>logs('run').sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.at||0)-(a.at||0));
+function runsBlock(){const rs=runsSorted();
+ return `<section class="sec"><div class="top"><h2>Mes courses</h2>${rs.length>2?`<button class="lk" data-a="allruns">Tout voir (${rs.length})</button>`:''}</div>${rs.length?`<div class="rl">${rs.slice(0,2).map(runRow).join('')}</div>`:`<p class="m s">Après une sortie, ajoute la capture du résumé Apple Watch avec « + Course ou marche » : les chiffres sont lus automatiquement.</p>`}</section>`}
 const pfmt=p=>p?`${Math.floor(p)}'${pad(Math.round((p%1)*60)%60)}"`:'–';
 function vRuns(){const rs=logs('run').sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.at||0)-(a.at||0));
  const run=rs.filter(r=>r.kind==='run'),tot=rs.reduce((s,r)=>s+(r.km||0),0),best=run.map(paceOf).filter(Boolean).sort((a,b)=>a-b)[0],lng=Math.max(0,...rs.map(r=>r.km||0));
- let h=`<div class="top"><h1>Courses</h1><button class="x" data-a="runlog" aria-label="Ajouter une course">+</button></div>
+ let h=`<h2>Toutes mes courses</h2>
  <div class="kpi"><div><small>Total</small><div class="num">${nf(tot)}</div><small>km sur ${rs.length} sortie${rs.length>1?'s':''}</small></div><div><small>Plus longue</small><div class="num">${nf(lng,2)}</div><small>km</small></div><div><small>Meilleure allure</small><div class="num">${pfmt(best)}</div><small>par km, en course</small></div><div><small>Dénivelé cumulé</small><div class="num">${nf(rs.reduce((s,r)=>s+(r.elev||0),0),0)}</div><small>mètres</small></div></div>`;
  if(!rs.length)h+=`<section class="card"><p>Aucune course pour l'instant.</p><p class="m s">Après une sortie, ouvre l'app Forme sur ton iPhone, fais une capture du résumé et ajoute-la ici : les chiffres sont lus automatiquement.</p><button class="btn sig" data-a="runlog">Ajouter une capture</button></section>`;
  else h+=`<div class="rl">${rs.map(r=>`<button class="rli" data-a="rundet" data-id="${esc(r.id)}">${r.img?`<img alt="" data-img="${esc(r.id)}">`:`<span class="rph">${esc((KIND[r.kind]||'Course').slice(0,1))}</span>`}<span class="rtx"><b>${r.km!=null?esc(nf(r.km,2))+' km':esc(KIND[r.kind]||'Course')}</b><span>${esc(cap(fmt(r.date)))} · ${esc(KIND[r.kind]||'Course')}</span><span>${r.min?Math.round(r.min)+' min · ':''}${paceOf(r)?pfmt(paceOf(r))+'/km':''}${r.hr?' · '+esc(r.hr)+' bpm':''}</span></span></button>`).join('')}</div>`;
@@ -56,6 +60,7 @@ async function sheetRunDet(id){const r=S.logs[id];if(!r)return;const p=paceOf(r)
  ${r.img?'<img id="detimg" alt="Capture Apple Watch" style="width:100%;border-radius:14px;margin-top:10px">':''}
  <button class="btn g" data-a="delrun" data-id="${esc(r.id)}">Supprimer cette course</button>`);
  if(r.img){try{const b=await IDB.get('img-'+id),e=$('#detimg');if(b&&e)e.src=URL.createObjectURL(b)}catch(e){}}}
+ACT.allruns=()=>{openSheet(vRuns());fillThumbs()};
 ACT.rundet=a=>sheetRunDet(a.dataset.id);
 ACT.saverun=async()=>{const km=pn(F.km),mn=pn(F.min);if(!km&&!mn&&!F.blob){toast('Ajoute une capture, ou au moins la distance ou la durée.');return}await saveRunLog({});closeSheet();render();toast('Course enregistrée.')};
 {const od=ACT.delrun;ACT.delrun=a=>{IDB.del('img-'+a.dataset.id);od(a)}}

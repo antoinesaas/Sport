@@ -11,7 +11,7 @@
 .bars em{font-style:normal;text-align:right;color:var(--mute);white-space:nowrap}
 .qm{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border-radius:16px;padding:16px;margin-top:10px;min-height:64px}
 .qm b{display:block;font-weight:600}.qm span{font-size:14px;color:var(--mute)}.qm em{font-style:normal;font-family:var(--hd);font-size:24px;font-weight:700;white-space:nowrap}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom) + 4px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom) + 4px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);min-height:50px;justify-content:center}
 .tabs button[aria-current=page]{color:var(--ink);font-weight:600}.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ov{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 16px);overflow-y:auto;transition:background .3s}

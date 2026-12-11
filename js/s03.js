@@ -29,6 +29,6 @@ const GEAR='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12
 const rowsHtml=pl=>`<ul class="rows">${pl.B.map(b=>`<li><b>${esc(b.name)}</b><span>${esc(sumB(b))}</span></li>`).join('')}</ul>`;
 function render(){ROs.forEach(r=>r.disconnect());ROs=[];
  document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.tab===TAB)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- const v=$('#view');v.innerHTML=TAB==='cal'?vCal():TAB==='quiz'?vQuiz():TAB==='prog'?vProg():TAB==='runs'?vRuns():vToday();
- if(TAB==='runs')fillThumbs();
+ const v=$('#view');v.innerHTML=TAB==='cal'?vCal():TAB==='quiz'?vQuiz():TAB==='prog'?vProg():vToday()+runsBlock();
+ if(TAB==='today')fillThumbs();
  if(TAB==='prog')drawCharts()}
