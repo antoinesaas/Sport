@@ -10,7 +10,7 @@ function tick(){if(!R||R.pre||!R.pl)return;const now=Date.now();
 function saveSession(){const pl=R.pl,d=R.d,res=R.res;
  put({id:'s-'+d,type:'session',date:d,key:pl.key,title:pl.title,res,rpe:R.rpe,energy:R.energy,sleep:R.sleep,light:R.light,min:Math.max(1,Math.round((Date.now()-R.t0)/60000)),note:F.note||'',at:Date.now()});
  const km=pn(F.km),mn=pn(F.min);
- if(pl.B.some(b=>['run','ruck','walk','int'].includes(b.id))&&(km||mn))put({id:uid('r'),type:'run',date:d,km,min:mn,hr:pn(F.hr),kind:pl.B.some(b=>b.id==='ruck')?'ruck':pl.B.some(b=>b.id==='walk')?'walk':'run',src:F.src||'manuel'});
+ if(pl.B.some(b=>['run','ruck','walk','int'].includes(b.id))&&(km||mn||F.blob))saveRunLog({date:d,kind:pl.B.some(b=>b.id==='ruck')?'ruck':pl.B.some(b=>b.id==='walk')?'walk':'run'});
  let msg='';
  if(pl.key==='T'){const t={id:'t-'+d,type:'test',date:d};for(const b of pl.B){const v=res[b.id];if(typeof v==='number'&&v>0)t[b.id]=v}put(t);
   const m=[];if(t.push){if(t.push!==S.set.max.push)m.push(`pompes ${S.set.max.push} → ${t.push}`);S.set.max.push=t.push;S.set.adj.push=1}if(t.pull){if(t.pull!==S.set.max.pull)m.push(`tractions ${S.set.max.pull} → ${t.pull}`);S.set.max.pull=t.pull;S.set.adj.pull=1}

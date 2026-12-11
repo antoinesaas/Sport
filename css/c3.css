@@ -8,3 +8,6 @@
 .sh .pn .x{float:right;margin-left:10px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 86px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:14px;width:max-content;max-width:92vw;z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
 #toast.on{opacity:1}
+.rl{display:grid;gap:8px;margin-top:14px}.rli{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border-radius:16px;padding:10px;min-height:76px}
+.rli img,.rph{width:56px;height:76px;border-radius:10px;object-fit:cover;object-position:top;flex:none;background:var(--ks)}.rph{display:grid;place-items:center;font-family:var(--hd);font-size:26px;color:var(--k)}
+.rtx{display:grid;gap:1px}.rtx b{font-family:var(--hd);font-size:24px}.rtx span{font-size:13px;color:var(--mute)}
