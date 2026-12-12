@@ -34,7 +34,7 @@ function plan(d,o={}){
   else{B.push({t:'run',id:'wu',name:'Échauffement : footing',min:10});B.push(wuRun(false));
    if(p===1){const n=cnt(Math.min(15,8+(w-1)));B.push({t:'iv',id:'int',name:'Fractionné 30/30',desc:`${n} × (30 s vite + 30 s trot)`,steps:steps([['Vite',30,'work'],['Trot',30,'rest']],n)})}
    else if(p===2){if(w<=4){const n=cnt(10);B.push({t:'iv',id:'int',name:'Fractionné 30/30',desc:`2 blocs de ${n} × 30/30`,steps:[...steps([['Vite',30,'work'],['Trot',30,'rest']],n),{l:'Récupération',s:240,k:'rest'},...steps([['Vite',30,'work'],['Trot',30,'rest']],n)]})}else{const n=cnt(6);B.push({t:'iv',id:'int',name:'Fractionné long',desc:`${n} × (2 min vite + 1 min lent)`,steps:steps([['Vite',120,'work'],['Lent',60,'rest']],n)})}}
-   else if(w%2===1){title='Simulation épreuve physique';sub="Reproduis l'épreuve et chronomètre-la d'un seul tenant.";B.push({t:'chrono',id:'epgs',name:'Simulation chronométrée',note:"6 tours de 50 m : bond par-dessus un obstacle, 2 sauts de 45 cm, montée et descente d'escalier, passage sur un banc puis chute dos, chute ventre et relevé. Enchaîne 6 tractions et 6 pompes explosives. Cible : moins de 4:00."})}
+   else if(w%2===1){title='Luc Léger blanc';sub="Fais un vrai Luc Léger avec une appli de bande-son, sur 20 m bien plats.";B.push({t:'input',id:'legerS',name:'Luc Léger : palier atteint',unit:'Objectif : palier 11 à 12 et plus'})}
    else{const n=cnt(3);B.push({t:'iv',id:'int',name:'Fractionné 3 min',desc:`${n} × (3 min vite + 2 min récup)`,steps:steps([['Vite',180,'work'],['Récup',120,'rest']],n)})}
    B.push({t:'run',id:'cd',name:'Retour au calme',min:5})}}
  else if(key==='D'){title='Volume haut du corps + jambes';sub='Le total compte, pas la taille des séries.';B.push(wuStr);
@@ -52,7 +52,8 @@ function plan(d,o={}){
  else if(key==='T'){title='Tests';sub='Repose-toi bien la veille. Note honnêtement : ces chiffres règlent toutes tes séances.';B.push(wuStr);
   B.push({t:'max',id:'push',name:"Pompes : maximum d'affilée",note:'Corps gainé, poitrine à 5 cm du sol, bras tendus en haut.'});
   B.push({t:'max',id:'pull',name:'Tractions strictes : maximum',note:'Bras tendus en bas, menton au-dessus de la barre, sans élan.'});
-  B.push({t:'input',id:'leger',name:'Luc Léger : palier atteint',unit:"Repère d'endurance, optionnel"});
+  B.push({t:'input',id:'leger',name:'Luc Léger : palier atteint',unit:'Objectif renseignement : palier 11 à 12 et plus'});
+  B.push({t:'input',id:'squat1',name:'Squats en 1 minute',unit:'Objectif : 50 et plus'});
   if(p===3)B.push({t:'input',id:'epg',name:'Simulation épreuve physique : temps',unit:'Optionnel, en minutes:secondes'})}
  return{d,key,title,sub,B,p,w,deload,light:!!o.light};
 }

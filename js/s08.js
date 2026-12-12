@@ -13,7 +13,7 @@ function openRun(d){closeSheet();R={d,pre:true,energy:3,sleep:8,light:missed7()>
 function closeRun(force){if(!force&&R&&!R.pre&&!R.saved&&!R.confirm){R.confirm=true;toast('Touche encore × pour quitter sans enregistrer.');setTimeout(()=>{if(R)R.confirm=false},3000);return}
  R=null;clearInterval(TK);TK=null;$('#run').classList.remove('open','work','rst');document.body.style.overflow='';try{if(WL)WL.release()}catch(e){}WL=null;render()}
 function enterBlock(){const b=cur();R.si=0;R.iv=null;R.sw=null;R.rest=null;if(!b)return;
- if(b.t==='reps')R.val=b.reps;else if(b.t==='total')R.val=chunk(b);else if(b.t==='max')R.val=S.set.max[b.id]||10;else if(b.t==='input')R.val=b.id==='epg'?240:8;
+ if(b.t==='reps')R.val=b.reps;else if(b.t==='total')R.val=chunk(b);else if(b.t==='max')R.val=S.set.max[b.id]||10;else if(b.t==='input')R.val=b.id==='epg'?240:b.id==='squat1'?40:8;
  if(b.t==='iv')R.iv={i:0,left:b.steps[0].s*1000,end:0,run:false,last:-1};
  if(b.t==='run'||b.t==='chrono')R.sw={acc:0,st:0,beeped:false}}
 function nextB(){R.bi++;enterBlock();rRender()}
