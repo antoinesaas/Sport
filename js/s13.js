@@ -7,7 +7,7 @@ const IDB={db:null,open(){return this.db||(this.db=new Promise((ok,ko)=>{try{con
 const MOIS_FR=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 function loadImg(f){return new Promise((ok,ko)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{ok(i);setTimeout(()=>URL.revokeObjectURL(u),1000)};i.onerror=ko;i.src=u})}
 function toBlob(c,q){return new Promise(ok=>c.toBlob(ok,'image/jpeg',q))}
-async function thumbOf(img){const w=Math.min(700,img.width),h=Math.round(img.height*w/img.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);return toBlob(c,.72)}
+async function thumbOf(img){const w=Math.min(480,img.width),h=Math.round(img.height*w/img.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);return toBlob(c,.6)}
 function ocrCanvas(img){const w=Math.min(1400,img.width),h=Math.round(img.height*w/img.width),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);
  const d=x.getImageData(0,0,w,h),p=d.data;let sum=0;for(let i=0;i<p.length;i+=16)sum+=p[i]+p[i+1]+p[i+2];const dark=sum/(p.length/16)/3<128;
  for(let i=0;i<p.length;i+=4){let g=Math.max(p[i],p[i+1],p[i+2]);if(dark)g=255-g;g=g<170?0:255;p[i]=p[i+1]=p[i+2]=g}x.putImageData(d,0,0);return c}
@@ -50,7 +50,8 @@ function vRuns(){const rs=logs('run').sort((a,b)=>a.date<b.date?1:a.date>b.date?
  let h=`<h2>Toutes mes courses</h2>
  <div class="kpi"><div><small>Total</small><div class="num">${nf(tot)}</div><small>km sur ${rs.length} sortie${rs.length>1?'s':''}</small></div><div><small>Plus longue</small><div class="num">${nf(lng,2)}</div><small>km</small></div><div><small>Meilleure allure</small><div class="num">${pfmt(best)}</div><small>par km, en course</small></div><div><small>Dénivelé cumulé</small><div class="num">${nf(rs.reduce((s,r)=>s+(r.elev||0),0),0)}</div><small>mètres</small></div></div>`;
  if(!rs.length)h+=`<section class="card"><p>Aucune course pour l'instant.</p><p class="m s">Après une sortie, ouvre l'app Forme sur ton iPhone, fais une capture du résumé et ajoute-la ici : les chiffres sont lus automatiquement.</p><button class="btn sig" data-a="runlog">Ajouter une capture</button></section>`;
- else h+=`<div class="rl">${rs.map(r=>`<button class="rli" data-a="rundet" data-id="${esc(r.id)}">${r.img?`<img alt="" data-img="${esc(r.id)}">`:`<span class="rph">${esc((KIND[r.kind]||'Course').slice(0,1))}</span>`}<span class="rtx"><b>${r.km!=null?esc(nf(r.km,2))+' km':esc(KIND[r.kind]||'Course')}</b><span>${esc(cap(fmt(r.date)))} · ${esc(KIND[r.kind]||'Course')}</span><span>${r.min?Math.round(r.min)+' min · ':''}${paceOf(r)?pfmt(paceOf(r))+'/km':''}${r.hr?' · '+esc(r.hr)+' bpm':''}</span></span></button>`).join('')}</div>`;
+ else{const g={};rs.forEach(r=>{const k=r.date.slice(0,7);(g[k]=g[k]||[]).push(r)});
+  h+=Object.entries(g).map(([k,l])=>{const[y,m]=k.split('-');return `<h2 class="sec" style="font-size:22px">${MOL[+m-1]} ${y} <span class="m s" style="font-family:Inter">· ${nf(l.reduce((x,r)=>x+(r.km||0),0),1)} km · ${l.length} sortie${l.length>1?'s':''}</span></h2><div class="rl" style="margin-top:8px">${l.map(runRow).join('')}</div>`}).join('')}
  return h}
 async function fillThumbs(){for(const im of document.querySelectorAll('img[data-img]')){try{const b=await IDB.get('img-'+im.dataset.img);if(b)im.src=URL.createObjectURL(b)}catch(e){}}}
 async function sheetRunDet(id){const r=S.logs[id];if(!r)return;const p=paceOf(r);
@@ -65,3 +66,6 @@ ACT.rundet=a=>sheetRunDet(a.dataset.id);
 ACT.saverun=async()=>{const km=pn(F.km),mn=pn(F.min);if(!km&&!mn&&!F.blob){toast('Ajoute une capture, ou au moins la distance ou la durée.');return}await saveRunLog({});closeSheet();render();toast('Course enregistrée.')};
 {const od=ACT.delrun;ACT.delrun=a=>{IDB.del('img-'+a.dataset.id);od(a)}}
 document.addEventListener('change',e=>{if(e.target.matches('[data-cap]'))readCapLocal(e.target)});
+
+/* les captures de plus de 90 jours sont supprimées, les chiffres restent */
+(async()=>{try{const lim=addD(today(),-90);for(const r of logs('run')){if(r.img&&r.date<lim){await IDB.del('img-'+r.id);put({...r,img:false})}}}catch(e){}})();

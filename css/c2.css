@@ -6,7 +6,7 @@
 .kpi div{background:var(--card);border-radius:16px;padding:14px}.kpi .num{font-size:40px}.kpi small{font-size:13px;color:var(--mute)}
 .fig{position:relative;min-height:190px}.fig svg{position:absolute;inset:0;width:100%;height:100%}.ax{font-size:11px;fill:var(--mute);font-family:Inter,sans-serif}
 .lgd{display:flex;gap:14px;font-size:13px;color:var(--mute)}.lgd i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:4px}
-.bars{display:grid;gap:7px}.bars div{display:grid;grid-template-columns:3.2em minmax(0,1fr) 4.4em;gap:8px;align-items:center;font-size:13px}
+.bars{display:grid;gap:7px}.bars div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.4em;gap:8px;align-items:center;font-size:13px}
 .bars span{height:14px;border-radius:5px;background:var(--line);overflow:hidden}.bars span i{display:block;height:100%;background:var(--k);border-radius:5px}
 .bars em{font-style:normal;text-align:right;color:var(--mute);white-space:nowrap}
 .qm{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border-radius:16px;padding:16px;margin-top:10px;min-height:64px}

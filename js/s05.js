@@ -15,10 +15,10 @@ function vProg(){const a=adherence(),M=S.set.max,I=S.set.init,t=today();
  <div><small>Pompes max</small><div class="num">${M.push}</div>${dlt(M.push,I.push)||'<small>objectif 50</small>'}</div>
  <div><small>Tractions max</small><div class="num">${M.pull}</div>${dlt(M.pull,I.pull)||'<small>objectif 20</small>'}</div></div>`;
  h+=`<section class="card"><h2>Tests</h2><div class="lgd"><span><i style="background:var(--ink)"></i>Pompes</span><span><i style="background:var(--sig)"></i>Tractions</span></div><div class="fig" id="ch1"><svg></svg></div></section>`;
- const W=where(t),cw=W?W.abs:Math.max(0,Math.floor(diffD(S.set.start,t)/7));let wk=[];
- for(let k=Math.max(0,cw-7);k<=cw;k++){const s=addD(S.set.start,7*k),e=addD(s,7);wk.push({k,v:logs('run').filter(r=>r.date>=s&&r.date<e).reduce((x,r)=>x+(r.km||0),0)})}
+ const mon=addD(t,-((pd(t).getDay()+6)%7));let wk=[];
+ for(let k=7;k>=0;k--){const st=addD(mon,-7*k),e=addD(st,7),d0=pd(st);wk.push({lab:k===0?'Cette sem.':`${d0.getDate()} ${MO[d0.getMonth()]}`,v:logs('run').filter(r=>r.date>=st&&r.date<e).reduce((x,r)=>x+(r.km||0),0)})}
  const mx=Math.max(1,...wk.map(x=>x.v));
- h+=`<section class="card"><h2>Kilomètres par semaine</h2><div class="bars">${wk.map(x=>`<div><b>S${x.k+1}</b><span><i style="width:${x.v/mx*100}%"></i></span><em>${nf(x.v)} km</em></div>`).join('')}</div></section>`;
+ h+=`<section class="card"><h2>Kilomètres par semaine</h2><div class="bars">${wk.map(x=>`<div><b>${esc(x.lab)}</b><span><i style="width:${x.v/mx*100}%"></i></span><em>${nf(x.v,1)} km</em></div>`).join('')}</div></section>`;
  const ep=[...logs('test').filter(x=>x.epg).map(x=>({d:x.date,v:x.epg})),...logs('session').filter(x=>x.res&&x.res.epgs).map(x=>({d:x.date,v:x.res.epgs}))].sort((a,b)=>a.d<b.d?-1:1);
  if(ep.length)h+=`<section class="card"><h2>Simulations épreuve physique</h2><ul class="rows">${ep.slice(-5).reverse().map(x=>`<li><b>${esc(fmt(x.d))}</b><span>${mmss(x.v)}</span></li>`).join('')}</ul><p class="s m">Cible : 4:00 vaut 10/20, 3:10 vaut 20/20.</p></section>`;
  h+=`<section class="card"><h2>Quiz</h2><p class="m s">${qa!=null?`Moyenne sur les 10 derniers : ${qa} %`:'Pas encore de quiz.'}</p><div class="fig" id="ch2" style="min-height:150px"><svg></svg></div></section>`;
