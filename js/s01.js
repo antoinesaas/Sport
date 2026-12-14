@@ -27,11 +27,12 @@ const RPE={facile:'facile',ok:'correct',dur:'dur'};
 const KIND={run:'Course',ruck:'Marche lestée',walk:'Marche'};
 
 /* ---------- données ---------- */
-const DEF={start:'2026-12-14',max:{push:30,pull:8},init:{push:30,pull:8},adj:{push:1,pull:1,run:1},last:null};
+const DEF={start:'2026-11-30',max:{push:30,pull:8},init:{push:30,pull:8},adj:{push:1,pull:1,run:1},last:null};
 const fixSet=v=>({...clone(DEF),...(v||{}),max:{...DEF.max,...(v&&v.max)},init:{...DEF.init,...(v&&v.init)},adj:{...DEF.adj,...(v&&v.adj)}});
 const KEY='coach-prepa-v1';
 let S={set:clone(DEF),logs:{}};
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.set){S.set=fixSet(j.set);S.logs=j.logs||{}}}catch(e){}
+if(S.set.start==='2026-12-14'&&!S.set.mig1){S.set.start='2026-11-30';S.set.mig1=1;try{localStorage.setItem('coach-prepa-v1',JSON.stringify(S))}catch(e){}}
 const saveL=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const DB=null,BASE=null,SAMPLE=null,IMG=false,COACH='';
 function put(l){S.logs[l.id]=l;saveL();if(DB)DB.doc(BASE+'/'+l.id).set(l).catch(()=>toast('Sauvegarde en ligne impossible, gardée sur ce téléphone.'))}

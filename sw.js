@@ -1,4 +1,4 @@
-const V = 'prepa-v6';
+const V = 'prepa-v7';
 const FONTS = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
 const SHELL = ['/', '/index.html', '/manifest.json', '/apple-touch-icon.png', '/icon.svg', '/css/c1.css', '/css/c2.css', '/css/c3.css', '/js/s01.js', '/js/s02.js', '/js/s03.js', '/js/s04.js', '/js/s05.js', '/js/s06.js', '/js/s07.js', '/js/s08.js', '/js/s09.js', '/js/s10.js', '/js/s11.js', '/js/s13.js', '/js/s14.js', '/js/s15.js', '/js/s12.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
