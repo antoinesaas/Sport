@@ -1,11 +1,11 @@
 "use strict";
-const isDeload=W=>((W.p===1||W.p===2)&&(W.w===4||W.w===8))||(W.p===3&&W.w===9);
+const isDeload=W=>(W.p>=1&&W.w%4===0&&W.w!==PH[W.p].w)||(W.p===3&&W.w===PH[3].w);
 function steps(pairs,n){const o=[];for(let i=0;i<n;i++)for(const[l,s,k]of pairs)o.push({l,s,k});if(o.length&&o[o.length-1].k==='rest')o.pop();return o}
 function circuit(items,sec,rounds){const o=[];for(let r=0;r<rounds;r++){items.forEach((it,i)=>{o.push({l:it,s:sec,k:'work'});if(i<items.length-1)o.push({l:'Change de position',s:10,k:'rest'})});if(r<rounds-1)o.push({l:'Récupération',s:45,k:'rest'})}return o}
 function plan(d,o={}){
  const W=where(d);if(!W)return null;
- const{p,w,dow,abs}=W;let key=MAP[dow];
- if(dow===1&&((p>=1&&(w===1||w===5))||(p===3&&w===9)))key='T';
+ const{p,dow,abs}=W,w=W.p===0?3:W.w;let key=MAP[dow];
+ if(dow===1&&((p>=1&&W.w%4===1)||(p===3&&W.w===PH[3].w)))key='T';
  const deload=isDeload(W),f=(deload?.65:1)*(o.light?.6:1);
  const M=S.set.max,A=S.set.adj,r1=x=>Math.max(1,Math.round(x));
  const sets=n=>Math.max(2,Math.round(n*f)),mins=x=>Math.max(10,Math.round(x*f*A.run)),cnt=n=>Math.max(3,Math.round(n*f));
@@ -52,7 +52,7 @@ function plan(d,o={}){
   B.push(core)}
  else if(key==='E'){const long=abs%2===0;
   if(p===0){title=w===3?'Marche lestée':'Marche';sub='Bon rythme, sans courir.';B.push(w===3?{t:'run',id:'ruck',name:'Marche avec sac',min:mins(60),kg:5}:{t:'run',id:'walk',name:'Marche active',min:mins(w===1?60:75)})}
-  else if(long){title='Sortie longue';sub='Lent et régulier. Tu dois pouvoir parler tout du long.';B.push(wuRun(true));B.push({t:'run',id:'run',name:'Sortie longue',min:mins(p===1?45+1.5*(w-1):p===2?60+1.5*(w-1):75+(w-1))})}
+  else if(long){title='Sortie longue';sub='Lent et régulier. Tu dois pouvoir parler tout du long.';B.push(wuRun(true));B.push({t:'run',id:'run',name:'Sortie longue',min:mins(p===1?45+1.5*(w-1):p===2?60+1.5*(w-1):Math.min(90,75+(w-1)))})}
   else{title='Marche lestée';sub='Sac bien serré, dos droit. Monte le poids seulement si le dos va bien.';const kg=p===1?6+Math.floor((w-1)/3):p===2?10+2*Math.floor((w-1)/4):(w>4?15:12);B.push({t:'run',id:'ruck',name:p===3?'Marche de 8 km':'Marche avec sac',min:mins(p===1?75+2*(w-1):p===2?105+2*(w-1):90),kg})}}
  else if(key==='T'){title='Tests';sub='Repose-toi bien la veille. Note honnêtement : ces chiffres règlent toutes tes séances.';B.push(wuStr);
   B.push({t:'max',id:'push',name:"Pompes : maximum d'affilée",note:'Corps gainé, poitrine à 5 cm du sol, bras tendus en haut.'});
@@ -60,5 +60,5 @@ function plan(d,o={}){
   B.push({t:'input',id:'leger',name:'Luc Léger : palier atteint',unit:'Objectif renseignement : palier 11 à 12 et plus'});
   B.push({t:'input',id:'squat1',name:'Squats en 1 minute',unit:'Objectif : 50 et plus'});
   if(p===3)B.push({t:'input',id:'epg',name:'Simulation épreuve physique : temps',unit:'Optionnel, en minutes:secondes'})}
- return{d,key,title,sub,B,p,w,deload,light:!!o.light};
+ return{d,key,title,sub,B,p,w:W.w,deload,light:!!o.light};
 }
