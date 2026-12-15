@@ -67,3 +67,4 @@ vQuiz=function(){let h=_vQ2();const[m,t]=dailyMode(),done=doneToday(m),ld=lesson
 const _vT2=vToday;
 vToday=function(){const[m,t]=dailyMode();return _vT2().replace('data-a="quiz" data-m="mix">Quiz rapide',`data-a="quiz" data-m="${m}">Quiz du jour${doneToday(m)?' ✓':''}`)};
 EXS[2][3]=intrusQ;
+{const sb=sumB;sumB=b=>b.id==='farmer'?`${b.sets} × 30 m`:b.id==='carry'?`${b.sets} × 15 m`:sb(b)}

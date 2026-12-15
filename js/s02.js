@@ -27,11 +27,13 @@ function plan(d,o={}){
  else if(key==='B'){title='Force haut du corps';sub='Garde 1 ou 2 répétitions en réserve à chaque série.';B.push(wuStr);
   const kg=p===3&&M.pull>=15?Math.min(10,2.5*Math.ceil(w/2)):0;
   B.push({t:'reps',id:'pull',name:kg?'Tractions lestées':'Tractions',kg,sets:sets(p===0?4:5),reps:kg?(w<=4?5:4):pullR,rest:120,note:kg?'Sac à dos chargé ou ceinture lestée.':''});
-  B.push({t:'reps',id:'push',name:'Pompes',sets:sets(p===0?4:p===1?5:4),reps:pushR,rest:75});
-  B.push({t:'reps',id:'dips',name:'Dips (barres ou deux chaises)',sets:sets(p<=1?3:4),reps:p===0?6:p===1?8:12,rest:75});
+  B.push({t:'reps',id:'lat',name:'Tirage vertical à la poulie haute',sets:sets(3),reps:10,rest:75,note:'8 à 10 répétitions. Tire la barre vers le haut de la poitrine, coudes vers le bas.'});
+  B.push({t:'reps',id:'bench',name:'Développé couché haltères',sets:sets(3),reps:10,rest:90,note:'8 à 10 répétitions, ou des pompes lestées. Charge où les 2 dernières répétitions sont dures.'});
+  B.push({t:'reps',id:'dips',name:'Dips aux barres parallèles',sets:sets(p<=1?3:4),reps:p===0?6:p===1?8:12,rest:75});
   B.push({t:'reps',id:'row',name:'Rowing haltère, par bras',sets:sets(3),reps:p===0?10:12,rest:60,note:'Haltère à la salle, ou sac chargé à la maison. Dos plat, tire le coude vers la hanche.'});
   B.push({t:'reps',id:'ohp',name:'Développé épaules haltères',sets:sets(3),reps:10,rest:60});
-  B.push({t:'iv',id:'hollow',name:'Gainage creux (hollow)',desc:`3 × ${p===0?20:p===1?30:40} s`,steps:steps([['Gainage creux',p===0?20:p===1?30:40,'work'],['Repos',30,'rest']],f<1?2:3)})}
+  B.push({t:'iv',id:'hollow',name:'Gainage creux (hollow)',desc:`3 × ${p===0?20:p===1?30:40} s`,steps:steps([['Gainage creux',p===0?20:p===1?30:40,'work'],['Repos',30,'rest']],f<1?2:3)});
+  B.push({t:'reps',id:'farmer',name:'Marche du fermier, 30 m',sets:sets(3),reps:1,rest:60,note:'Haltères lourds, une dans chaque main, épaules basses. En superset avec le gainage creux, ou suspension passive à la barre si la salle est pleine.'})}
  else if(key==='C'){title='Course qualité';sub='Échauffe-toi bien avant les accélérations.';
   if(p===0){if(w===1){title='Marche en côte';B.push({t:'run',id:'walk',name:'Marche rapide en côte',min:mins(30)})}else if(w===2){const n=cnt(6);B.push(wuRun(true));B.push({t:'iv',id:'run',name:'Course et marche',desc:`${n} × (4 min course + 1 min marche)`,steps:steps([['Course',240,'work'],['Marche',60,'rest']],n)})}else{B.push(wuRun(true));B.push({t:'run',id:'run',name:'Course continue',min:mins(30)})}B.push(core)}
   else{B.push({t:'run',id:'wu',name:'Échauffement : footing',min:10});B.push(wuRun(false));
@@ -43,10 +45,11 @@ function plan(d,o={}){
  else if(key==='D'){title='Volume haut du corps + jambes';sub='Le total compte, pas la taille des séries.';B.push(wuStr);
   B.push({t:'total',id:'pushT',name:'Pompes au total',total:r1(M.push*[1.5,2.5,3.5,4.5][p]*A.push*f),rest:60});
   B.push({t:'total',id:'pullT',name:'Tractions au total',total:r1(M.pull*[1.5,2.5,4,5][p]*A.pull*f),rest:90});
-  if(p===0&&w>=2)B.push({t:'reps',id:'neg',name:'Tractions négatives',sets:3,reps:3,rest:90,note:'Monte en sautant, descends en comptant 4 à 5 secondes.'});
-  B.push({t:'reps',id:'squat',name:p>=2?'Squats sautés':'Squats',sets:sets(4),reps:p>=2?12:p===0?15:20,rest:60});
-  B.push({t:'reps',id:'lunge',name:p>=1?'Fentes sautées, par jambe':'Fentes, par jambe',sets:sets(3),reps:10,rest:60});
-  B.push({t:'reps',id:'rdl',name:'Soulevé de terre jambes tendues, haltères',sets:sets(3),reps:10,rest:75,note:'Dos plat, descends en poussant les fesses en arrière. Charge légère au début.'});
+  if(p<=1)B.push({t:'reps',id:'neg',name:'Tractions négatives',sets:3,reps:3,rest:90,note:'Monte en sautant, descends en comptant 4 à 5 secondes.'});
+  const light2=abs<2?' Charges modérées ces 2 premières semaines, pour garder des jambes pour la marche lestée du samedi.':'';
+  B.push({t:'reps',id:'squat',name:'Goblet squat haltère ou squat barre',sets:sets(4),reps:p===0?12:15,rest:90,note:'12 à 15 répétitions. Descends sous la parallèle, dos droit, talons au sol.'+light2});
+  B.push({t:'reps',id:'lunge',name:'Fentes marchées haltères, par jambe',sets:sets(3),reps:10,rest:75,note:light2.trim()});
+  B.push({t:'reps',id:'rdl',name:'Soulevé de terre jambes tendues, haltères',sets:sets(3),reps:10,rest:75,note:'Dos plat, descends en poussant les fesses en arrière.'+(light2||' Charge légère au début.')});
   B.push({t:'reps',id:'calf',name:'Mollets debout',sets:sets(3),reps:20,rest:45});
   if(p>=2)B.push({t:'reps',id:'carry',name:'Porté de sac lourd sur 15 m',sets:sets(5),reps:1,rest:90,note:"Sac de sable ou gros sac chargé, porté avec les bras. Monte petit à petit vers 45 kg, le poids de l'épreuve."});
   B.push(core)}
