@@ -46,12 +46,12 @@ function plan(d,o={}){
  else if(key==='D'){title='Volume haut du corps + jambes';sub='Le total compte, pas la taille des séries.';B.push(wuStr);
   B.push({t:'total',id:'pushT',name:'Pompes au total',total:r1(M.push*[1.5,2.5,3.5,4.5][p]*A.push*f),rest:60});
   B.push({t:'total',id:'pullT',name:'Tractions au total',total:r1(M.pull*[1.5,2.5,4,5][p]*A.pull*f),rest:90});
-  if(p<=1)B.push({t:'reps',id:'neg',name:'Tractions négatives',sets:3,reps:3,rest:90,note:'Monte en sautant, descends en comptant 4 à 5 secondes.'});
+  if(p<=1)B.push({t:'reps',id:'assist',name:'Tractions assistées (machine ou élastique)',sets:3,reps:8,rest:90,note:'Machine à tractions assistées, ou élastique accroché à la barre. Monte normalement, descends lentement en 3 secondes.'});
   const light2=abs<2?' Charges modérées ces 2 premières semaines, pour garder des jambes pour la marche lestée du samedi.':'';
-  B.push({t:'reps',id:'squat',name:'Goblet squat haltère ou squat barre',sets:sets(4),reps:p===0?12:15,rest:90,note:'12 à 15 répétitions. Descends sous la parallèle, dos droit, talons au sol.'+light2});
+  B.push({t:'reps',id:'press',name:'Presse à cuisses',sets:sets(4),reps:12,rest:90,note:'Pieds largeur d\'épaules, descends jusqu\'à 90° aux genoux, ne verrouille pas les genoux en haut.'});
   B.push({t:'reps',id:'lunge',name:'Fentes marchées haltères, par jambe',sets:sets(3),reps:10,rest:75,note:light2.trim()});
-  B.push({t:'reps',id:'rdl',name:'Soulevé de terre jambes tendues, haltères',sets:sets(3),reps:10,rest:75,note:'Dos plat, descends en poussant les fesses en arrière.'+(light2||' Charge légère au début.')});
-  B.push({t:'reps',id:'press',name:'Presse à cuisses',sets:sets(3),reps:12,rest:90,note:'Pieds largeur d\'épaules, descends jusqu\'à 90° aux genoux, ne verrouille pas les genoux en haut.'});
+  B.push({t:'reps',id:'curl',name:'Leg curl à la machine',sets:sets(3),reps:12,rest:75,note:'Arrière des cuisses. Mouvement contrôlé, sans à-coups.'+light2});
+  B.push({t:'reps',id:'bwsq',name:'Squats au poids du corps, rapides',sets:sets(3),reps:p===0?20:25,rest:60,note:'Prépare le test de squats en 1 minute : rythme rapide mais cuisses à l\'horizontale à chaque répétition.'});
   B.push({t:'reps',id:'chestp',name:'Développé à la machine (chest press)',sets:sets(3),reps:10,rest:75,note:'Assis, pousse les poignées devant toi. Complète les pompes du début de séance.'});
   if(p>=2)B.push({t:'reps',id:'carry',name:'Porté de sac lourd sur 15 m',sets:sets(5),reps:1,rest:90,note:"Sac de sable ou gros sac chargé, porté avec les bras. Monte petit à petit vers 45 kg, le poids de l'épreuve."});
   B.push(...CORE)}
