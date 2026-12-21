@@ -1,6 +1,6 @@
 "use strict";
 /* ---------- charges utilisées par exercice + évolution ---------- */
-const WEX={lat:'Tirage poulie haute',bench:'Développé couché haltères',row:'Rowing haltère',ohp:'Développé épaules',farmer:'Marche du fermier',squat:'Goblet squat / squat barre',lunge:'Fentes marchées',rdl:'Soulevé de terre jambes tendues',calf:'Mollets debout',pull:'Tractions lestées',dips:'Dips (lest)'};
+const WEX={lat:'Tirage poulie haute',bench:'Développé couché haltères',row:'Rowing haltère',ohp:'Développé épaules',farmer:'Marche du fermier',squat:'Goblet squat / squat barre',lunge:'Fentes marchées',rdl:'Soulevé de terre jambes tendues',calf:'Mollets debout',press:'Presse à cuisses',chestp:'Chest press',pallof:'Pallof press',pull:'Tractions lestées',dips:'Dips (lest)'};
 const kgHist=id=>logs('session').filter(s=>s.res&&Array.isArray(s.res[id+'@kg'])&&s.res[id+'@kg'].some(x=>x>0)).sort((a,b)=>a.date<b.date?-1:1).map(s=>{const k=s.res[id+'@kg'],r=s.res[id]||[],m=Math.max(...k),i=k.indexOf(m);return{d:s.date,kg:m,reps:r[i]||null}});
 const lastKg=id=>{const h=kgHist(id);return h.length?h[h.length-1].kg:0};
 const kgStep=kg=>kg<10?1:2.5;
