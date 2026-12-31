@@ -28,9 +28,9 @@ function actParts(d){const kg=kgOf(),t=today(),rs=runsOn(d),s=sessOn(d),o=[],add
  const per={run:.14,walk:.045,ruck:.07},cost=(kind,km,min)=>km?km*kg*({run:.95,walk:.5,ruck:.65}[kind]||.7):(min||0)*kg*(per[kind]||.1);
  for(const r of rs)add(`${KIND[r.kind]||'Course'}${r.km?' '+nf(r.km,2)+' km':r.min?' '+Math.round(r.min)+' min':''}`,r.kcal||cost(r.kind,r.km,r.min),r.kcal?'mesuré par ta montre':'estimé');
  for(const f of freeOn(d))add(`${f.act||'Séance libre'}${f.min?' '+Math.round(f.min)+' min':''}`,(f.min||40)*kg*(f.act==='Vélo'?.09:.07),'estimé');
- /* muscu : durée réelle si elle est plausible, sinon environ 55 min */
- const est=(pl,res,min)=>{let x=['B','D','T'].includes(pl.key)?(min>=20&&min<=150?min:55)*kg*.067:0;if(!rs.length)for(const b of pl.B){const mn=res?(typeof res[b.id]==='number'?res[b.id]:0):b.t==='run'?b.min:b.t==='iv'?b.steps.reduce((a,z)=>a+z.s,0)/60:0;if(['run','int','wu','cd'].includes(b.id))x+=mn*kg*.13;else if(b.id==='walk')x+=mn*kg*.045;else if(b.id==='ruck')x+=mn*kg*.07}return x};
- if(s){const pl=plan(d);if(pl)add(pl.title,s.manual&&!rs.length?est(pl,null):est(pl,s.res||{},s.min),'estimé')}
+ /* muscu : durée réelle si elle est plausible (sinon 55 min) et ressenti, soit environ 4,3 / 5 / 6,1 MET */
+ const RK={facile:.055,ok:.07,dur:.09},est=(pl,res,min,rpe)=>{let x=['B','D','T'].includes(pl.key)?(min>=20&&min<=150?min:55)*kg*(RK[rpe]||.07):0;if(!rs.length)for(const b of pl.B){const mn=res?(typeof res[b.id]==='number'?res[b.id]:0):b.t==='run'?b.min:b.t==='iv'?b.steps.reduce((a,z)=>a+z.s,0)/60:0;if(['run','int','wu','cd'].includes(b.id))x+=mn*kg*.13;else if(b.id==='walk')x+=mn*kg*.045;else if(b.id==='ruck')x+=mn*kg*.07}return x};
+ if(s){const pl=plan(d);if(pl)add(pl.title,s.manual&&!rs.length?est(pl,null,0,s.rpe):est(pl,s.res||{},s.min,s.rpe),'estimé')}
  else if(d===t&&!altOn(d).length){const pl=plan(d);if(pl&&pl.key!=='R')add(pl.title,est(pl,null),'prévu, pas encore fait')}
  return o}
 const actKcal=d=>Math.min(3000,actParts(d).reduce((a,x)=>a+x.k,0));
