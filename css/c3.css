@@ -22,3 +22,4 @@
 .cam{position:relative;max-width:520px;width:100%;margin:14px auto;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:1}.cam video{width:100%;height:100%;object-fit:cover}.cam i{position:absolute;left:10%;right:10%;top:32%;height:36%;border:3px solid #fff;border-radius:14px}
 .rows [data-a=mdel]{padding:12px;margin:-12px -12px -12px 0;font-size:16px}
 ol.tips{padding-left:22px}
+.qtys.one{grid-template-columns:1fr}.qtys.one button{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;padding:10px 14px;min-height:62px}.qtys.one b{grid-column:1}.qtys.one .hn{grid-column:1;grid-row:2}.qtys.one span:last-child{grid-column:2;grid-row:1/3}
