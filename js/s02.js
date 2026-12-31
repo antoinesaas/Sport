@@ -27,7 +27,7 @@ function plan(d,o={}){
   B.push(...CORE)}
  else if(key==='B'){title='Force haut du corps';sub='Garde 1 ou 2 répétitions en réserve à chaque série.';B.push(wuStr);
   const kg=p===3&&M.pull>=15?Math.min(10,2.5*Math.ceil(w/2)):0;
-  B.push({t:'reps',id:'pull',name:kg?'Tractions lestées':'Tractions',kg,sets:sets(p===0?4:5),reps:kg?(w<=4?5:4):pullR,rest:120,note:kg?'Sac à dos chargé ou ceinture lestée.':''});
+  B.push({t:'reps',id:'pull',name:kg?'Tractions lestées':'Tractions',kg,sets:sets(p===0||(p===1&&w<=4)?3:p===1?4:5),reps:kg?(w<=4?5:4):pullR,rest:120,note:kg?'Sac à dos chargé ou ceinture lestée.':''});
   B.push({t:'reps',id:'lat',name:'Tirage vertical à la poulie haute',sets:sets(3),reps:10,rest:75,note:'8 à 10 répétitions. Tire la barre vers le haut de la poitrine, coudes vers le bas.'});
   B.push({t:'reps',id:'bench',name:'Développé couché haltères',sets:sets(3),reps:10,rest:90,note:'8 à 10 répétitions, ou des pompes lestées. Charge où les 2 dernières répétitions sont dures.'});
   B.push({t:'reps',id:'dips',name:'Dips aux barres parallèles',sets:sets(p<=1?3:4),reps:p===0?6:p===1?8:12,rest:75});
@@ -43,9 +43,9 @@ function plan(d,o={}){
    else if(w%2===1){title='Luc Léger blanc';sub="Fais un vrai Luc Léger avec une appli de bande-son, sur 20 m bien plats.";B.push({t:'input',id:'legerS',name:'Luc Léger : palier atteint',unit:'Objectif : palier 11 à 12 et plus'})}
    else{const n=cnt(3);B.push({t:'iv',id:'int',name:'Fractionné 3 min',desc:`${n} × (3 min vite + 2 min récup)`,steps:steps([['Vite',180,'work'],['Récup',120,'rest']],n)})}
    B.push({t:'run',id:'cd',name:'Retour au calme',min:5});B.push(...CORE)}}
- else if(key==='D'){title='Volume haut du corps + jambes';sub='Le total compte, pas la taille des séries.';B.push(wuStr);
-  B.push({t:'total',id:'pushT',name:'Pompes au total',total:r1(M.push*[1.5,2.5,3.5,4.5][p]*A.push*f),rest:60});
-  B.push({t:'total',id:'pullT',name:'Tractions au total',total:r1(M.pull*[1.5,2.5,4,5][p]*A.pull*f),rest:90});
+ else if(key==='D'){title='Volume haut du corps + jambes';sub='Le total compte, pas la taille des séries. Arrête chaque série 2 répétitions avant de bloquer.';B.push(wuStr);
+  B.push({t:'total',id:'pushT',name:'Pompes au total',total:r1(M.push*(p===0?1.5:p===1?1.5+.11*(w-1):p===2?2.5+.09*(w-1):3.5+.06*(w-1))*A.push*f),rest:60});
+  B.push({t:'total',id:'pullT',name:'Tractions au total',total:r1(M.pull*(p===0?1.5:p===1?1.5+.11*(w-1):p===2?2.5+.12*(w-1):4+.06*(w-1))*A.pull*f),rest:90});
   B.push({t:'reps',id:'lat',name:'Tirage vertical à la poulie haute',sets:sets(3),reps:10,rest:75,note:'8 à 10 répétitions, charge un peu plus lourde que mardi.'});
   const light2=abs<2?' Charges modérées ces 2 premières semaines, pour garder des jambes pour la marche lestée du samedi.':'';
   B.push({t:'reps',id:'press',name:'Presse à cuisses',sets:sets(3),reps:12,rest:90,note:'Pieds largeur d\'épaules, descends jusqu\'à 90° aux genoux, ne verrouille pas les genoux en haut.'});

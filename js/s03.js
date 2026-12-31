@@ -10,6 +10,10 @@ function adapt(pl,res,rpe){const A=S.set.adj,out=[];
   const all=g.length>=b.sets&&g.every(x=>x>=b.reps),fail=g.length<b.sets||g.some(x=>x<b.reps-1),o=A[id];
   if(all&&rpe!=='dur'&&!pl.light&&!pl.deload)A[id]=Math.min(1.35,o+.04);else if(fail||rpe==='dur')A[id]=Math.max(.7,o-.06);
   const dl=Math.round((A[id]-o)*100);if(dl)out.push(`${id==='push'?'pompes':'tractions'} ${dl>0?'+':''}${dl} %`)}
+ /* totaux du vendredi : si le total n'est pas atteint, on repart un peu au-dessus de ce qui a été fait */
+ for(const[id,k]of[['pushT','push'],['pullT','pull']]){const b=pl.B.find(x=>x.t==='total'&&x.id===id),g=res[id]||[];if(!b||!g.length)continue;
+  const r=g.reduce((a,x)=>a+x,0)/b.total,o=A[k];if(r<.9)A[k]=Math.max(.6,o*Math.max(.7,r*1.03));else if(r>=1&&rpe!=='dur'&&!pl.light&&!pl.deload)A[k]=Math.min(1.35,o+.04);
+  const dl=Math.round((A[k]-o)*100);if(dl)out.push(`${k==='push'?'pompes':'tractions'} ${dl>0?'+':''}${dl} %`)}
  if(pl.B.some(b=>['run','ruck','int'].includes(b.id))){const o=A.run;if(rpe==='dur')A.run=Math.max(.75,o-.05);else if(rpe==='facile'&&!pl.light&&!pl.deload)A.run=Math.min(1.2,o+.03);const dl=Math.round((A.run-o)*100);if(dl)out.push(`course ${dl>0?'+':''}${dl} %`)}
  const txt=out.length?'Ajusté pour la suite : '+out.join(', ')+'.':'';if(txt)S.set.last={d:today(),t:txt};putSet();return txt}
 function tips(){const t=today(),W=where(t),o=[];

@@ -6,7 +6,7 @@ function beep(fq=880,ms=140){try{if(!AC)return;const o=AC.createOscillator(),g=A
 function audioOn(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.resume)AC.resume()}catch(e){}try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{WL=w}).catch(()=>{})}catch(e){}}
 const cur=()=>R&&R.pl?R.pl.B[R.bi]:null;
 const swE=()=>R.sw?(R.sw.acc+(R.sw.st?Date.now()-R.sw.st:0))/1000:0;
-const chunk=b=>{const done=(R.res[b.id]||[]).reduce((a,x)=>a+x,0),m=b.id==='pushT'?S.set.max.push:S.set.max.pull;return Math.max(1,Math.min(b.total-done,Math.round(m*.6)))};
+const chunk=b=>{const done=(R.res[b.id]||[]).reduce((a,x)=>a+x,0),m=b.id==='pushT'?S.set.max.push:S.set.max.pull;return Math.max(1,Math.min(b.total-done,Math.round(m*.5)))};
 const RUNIDS=['run','ruck','walk','int','wu','cd'];
 const runMins=()=>R.pl.B.filter(b=>RUNIDS.includes(b.id)).reduce((s,b)=>s+(typeof R.res[b.id]==='number'?R.res[b.id]:0),0);
 function openRun(d){closeSheet();R={d,pre:true,energy:3,sleep:8,light:missed7()>=3,res:{}};$('#run').classList.add('open');document.body.style.overflow='hidden';rRender()}
