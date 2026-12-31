@@ -68,7 +68,7 @@ ACT.wsave=()=>{const kg=pn(F.kg);if(!(kg>=35&&kg<=200)||!F.date||F.date>today())
 let ML={d:'',s:''};
 function sheetMeal(d,s){ML={d:d||today(),s:s||slotNow()};const m=S.logs[mealId(ML.d,ML.s)]||{items:[]};
  openSheet(`<h2>${esc(slotN(ML.s))}</h2><p class="m s">${ML.d===today()?'Aujourd\'hui':esc(cap(fmt(ML.d)))}</p><div class="seg">${SLOTS.map(([k,t])=>`<button data-a="mslot" data-v="${k}" aria-pressed="${k===ML.s}">${t}</button>`).join('')}</div>
- ${m.img?`<img alt="Photo du plat" data-img="${esc(m.id)}" class="plate">`:''}
+ ${m.img?`<img alt="Photo du plat" data-img="${esc(m.id)}" class="plate"><button class="btn sig" data-a="estim">${m.items.length?'Estimer à nouveau avec la photo':'Calculer les kcal de la photo'}</button>`:''}
  ${m.items.length?`<ul class="rows">${m.items.map((x,i)=>`<li><b>${esc(x.n)}</b><span>${esc(x.q)} · ${k0(x.k)} kcal<button class="lk" data-a="mdel" data-i="${i}" aria-label="Retirer ${esc(x.n)}">✕</button></span></li>`).join('')}<li><b>Total</b><span>${k0(mSum(m,'k'))} kcal · ${Math.round(mSum(m,'p'))} g de protéines</span></li></ul><button class="btn sig" data-a="shclose2">Terminé</button>`:''}
  <div class="duo" style="margin-top:10px"><button class="btn" data-a="scan" data-k="1">Scanner</button><label class="btn g file">${m.img?'Changer la photo':'Photo du plat'}<input type="file" accept="image/*" capture="environment" data-plate="1"></label></div>
  <label class="fl"><span>Chercher un aliment</span><input id="mq" type="search" autocomplete="off" placeholder="pâtes, poulet, kebab…"></label><div id="mres">${foodList('')}</div>`);fillThumbs()}
@@ -109,7 +109,7 @@ ACT.nfsave=()=>{const n=String(F.nn).trim(),k=pn(F.nk),p=pn(F.np);if(!n||!(k>0))
 /* photo du plat */
 document.addEventListener('change',async e=>{if(!e.target.matches('[data-plate]'))return;const f=e.target.files&&e.target.files[0],keep=e.target.dataset.plate;e.target.value='';if(!f)return;
  if(!keep)ML={d:today(),s:slotNow()};const{d,s}=ML;
- try{const m=mealGet();await IDB.put('img-'+m.id,await thumbOf(await loadImg(f)));m.img=true;put(m);render();sheetMeal(d,s);toast('Photo gardée. Ajoute ce qu\'il y a dedans, maintenant ou ce soir.')}catch(x){toast('Photo illisible.')}});
+ try{const m=mealGet();await IDB.put('img-'+m.id,await plateOf(await loadImg(f)));m.img=true;put(m);render();if(gKey())return estim(d,s);sheetMeal(d,s);toast('Photo gardée.')}catch(x){toast('Photo illisible.')}});
 (async()=>{try{const lim=addD(today(),-30);for(const m of logs('meal'))if(m.img&&m.date<lim){await IDB.del('img-'+m.id);if((m.items||[]).length)put({...m,img:false});else del(m.id)}}catch(e){}})();
 /* repas d'un autre jour, depuis le calendrier */
 {const s=sheetDay;sheetDay=function(d){s(d);if(d<=today()&&bodyOk()&&!S.set.mealOff){const k=dSum(d,'k');$('#sb').insertAdjacentHTML('beforeend',`<button class="btn g" data-a="meal" data-d="${d}" data-s="${d===today()?slotNow():'m'}">Repas de ce jour${k?` · ${k0(k)} kcal`:''}</button>`)}}}
