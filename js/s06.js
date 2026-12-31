@@ -1,14 +1,14 @@
 "use strict";
 /* ---------- graphiques ---------- */
-function lineChart(box,series,yMax){const svg=box.querySelector('svg');
+function lineChart(box,series,yMax,y0=0){const svg=box.querySelector('svg');
  const draw=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W)return;const pts=series.flatMap(s=>s.pts);
   if(!pts.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" class="ax">Pas encore de données</text>`;return}
   let x0=Math.min(...pts.map(p=>p.x)),x1=Math.max(...pts.map(p=>p.x));if(x0===x1){x0-=1;x1+=1}
   const y1=yMax||Math.max(...pts.map(p=>p.y))*1.15||1,L=30,R=34,T=10,Bm=22;
-  const X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=y=>T+(1-y/y1)*(H-T-Bm);
-  let g='';for(let i=0;i<=3;i++){const v=y1*i/3,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" style="stroke:var(--line)"/><text x="${L-6}" y="${y+4}" text-anchor="end" class="ax">${Math.round(v)}</text>`}
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=y=>T+(1-(y-y0)/(y1-y0))*(H-T-Bm);
+  let g='';for(let i=0;i<=3;i++){const v=y0+(y1-y0)*i/3,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" style="stroke:var(--line)"/><text x="${L-6}" y="${y+4}" text-anchor="end" class="ax">${Math.round(v)}</text>`}
   for(const s of series){if(!s.pts.length)continue;const d=s.pts.map((p,i)=>(i?'L':'M')+X(p.x).toFixed(1)+' '+Y(p.y).toFixed(1)).join(' ');const lp=s.pts[s.pts.length-1];
-   g+=`<path d="${d}" fill="none" style="stroke:${s.c}" stroke-width="2.5" stroke-linejoin="round"/>`+s.pts.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3.5" style="fill:${s.c}"/>`).join('')+`<text x="${X(lp.x)+7}" y="${Y(lp.y)+4}" class="ax" style="fill:${s.c};font-weight:600">${Math.round(lp.y)}${s.u||''}</text>`}
+   g+=`<path d="${d}" fill="none" style="stroke:${s.c}" stroke-width="2.5" stroke-linejoin="round"/>`+s.pts.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3.5" style="fill:${s.c}"/>`).join('')+`<text x="${X(lp.x)+7}" y="${Y(lp.y)+4}" class="ax" style="fill:${s.c};font-weight:600">${s.df?nf(lp.y,s.df):Math.round(lp.y)}${s.u||''}</text>`}
   const f=series[0].fx;if(f){g+=`<text x="${L}" y="${H-4}" class="ax">${esc(f(x0))}</text><text x="${W-R}" y="${H-4}" text-anchor="end" class="ax">${esc(f(x1))}</text>`}
   svg.innerHTML=g};
  const ro=new ResizeObserver(draw);ro.observe(box);ROs.push(ro)}

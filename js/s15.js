@@ -4,7 +4,7 @@ const EKEY='coach-prepa-err';
 const errList=()=>{try{return JSON.parse(localStorage.getItem(EKEY)||'[]')}catch(e){return[]}};
 const errSave=l=>{try{localStorage.setItem(EKEY,JSON.stringify(l.slice(-80)))}catch(e){}};
 const errKey=q=>q.q+'|'+(q.word||'')+'|'+q.o.slice().sort().join('/');
-function errAdd(q){if(q.flash||q.word)return;const l=errList(),k=errKey(q);if(!l.some(x=>errKey(x)===k)){l.push({cat:q.cat,q:q.q,o:q.o,a:q.a,e:q.e||'',t:q.t||30});errSave(l)}}
+function errAdd(q){if(q.flash||q.word||q.of||q.fig)return;const l=errList(),k=errKey(q);if(!l.some(x=>errKey(x)===k)){l.push({cat:q.cat,q:q.q,o:q.o,a:q.a,e:q.e||'',t:q.t||30});errSave(l)}}
 function errDel(q){const k=errKey(q);errSave(errList().filter(x=>errKey(x)!==k))}
 const reshuf=q=>{const good=q.o[q.a],o=shuf(q.o);return{...q,o,a:o.indexOf(good)}};
 openQuiz=function(m){closeSheet();let l;
@@ -47,7 +47,7 @@ function exRender(){const box=$('#qb'),act=$('#qa');
  const tot=EX.res.reduce((s,r)=>s+r.ok,0),n=EX.res.reduce((s,r)=>s+r.n,0),weak=EX.res.slice().sort((a,b)=>a.ok/a.n-b.ok/b.n)[0];$('#qp').textContent='Résultat';
  box.innerHTML=`<h2>Examen blanc</h2><div class="giant">${Math.round(tot/n*100)}<small> %</small></div><p class="m">${tot} bonnes réponses sur ${n}.</p><div class="bars">${EX.res.map(r=>`<div><b>${esc(r.name.split(' ')[0])}</b><span><i style="width:${r.ok/r.n*100}%"></i></span><em>${r.ok}/${r.n}</em></div>`).join('')}</div>
   <p class="note">Point le plus faible : ${esc(weak.name)}. Une seule note faible plombe un profil psychotechnique : c'est là qu'il faut s'entraîner cette semaine.</p><button class="lk" data-a="fiche" data-c="${esc(weak.f)}">Ouvrir la fiche méthode</button>
-  ${EX.wrong.length?`<h2 class="sec">Corrections</h2><ul class="rows">${EX.wrong.slice(0,12).map(q=>`<li style="display:block"><b>${esc(q.q)}</b><br><span style="white-space:normal">Réponse : ${esc(q.o[q.a])}${q.e?' — '+esc(q.e):''}</span></li>`).join('')}</ul>${EX.wrong.length>12?`<p class="s m">Les ${EX.wrong.length-12} autres sont dans « Revoir mes erreurs ».</p>`:''}`:''}`;
+  ${EX.wrong.length?`<h2 class="sec">Corrections</h2><ul class="rows">${EX.wrong.filter(q=>!q.of).slice(0,12).map(q=>`<li style="display:block"><b>${esc(q.q)}</b><br><span style="white-space:normal">Réponse : ${esc(q.o[q.a])}${q.e?' — '+esc(q.e):''}</span></li>`).join('')}</ul>${EX.wrong.length>12?`<p class="s m">Les ${EX.wrong.length-12} autres sont dans « Revoir mes erreurs ».</p>`:''}`:''}`;
  act.innerHTML=`<button class="btn sig" data-a="exclose">Fermer</button>`}
 function exTick(){if(!EX||EX.ph!=='run')return;const l=(EX.end-Date.now())/1000,e=$('#ext');if(e)e.textContent=mmss(l);if(l<=0)exEnd()}
 function exEnd(){const[n,c,,,f]=EXS[EX.s];for(let k=EX.i;k<EX.list.length;k++)EX.wrong.push(EX.list[k]);EX.res.push({name:n,ok:EX.ok,n:c,f});EX.s++;

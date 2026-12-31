@@ -42,6 +42,11 @@ const logs=t=>Object.values(S.logs).filter(l=>l.type===t);
 const sessOn=d=>S.logs['s-'+d]||null;
 const runsOn=d=>logs('run').filter(l=>l.date===d);
 const freeOn=d=>logs('free').filter(l=>l.date===d);
+/* une autre activité compte comme la journée faite, si elle est consistante */
+const altOk=r=>r.kind==='walk'?(r.km||0)>=5||(r.min||0)>=45:r.kind==='ruck'?(r.km||0)>=3||(r.min||0)>=30:(r.km||0)>=2||(r.min||0)>=15;
+const altOn=d=>[...runsOn(d).filter(altOk),...freeOn(d)];
+const doneOn=d=>sessOn(d)||altOn(d).length>0;
+const altTxt=d=>altOn(d).map(l=>l.type==='free'?(l.act||String(l.text||'Séance libre').slice(0,40))+(l.min?` ${Math.round(l.min)} min`:''):`${KIND[l.kind]||'Course'}${l.km!=null?' '+nf(l.km,2)+' km':''}${l.min?(l.km!=null?', ':' ')+Math.round(l.min)+' min':''}`).join(' + ');
 
 /* ---------- programme ---------- */
 const PH=[{name:'Mise en route',w:1,goal:"Prendre le rythme de 5 séances par semaine, avec de la marge."},{name:'Fondation',w:10,goal:'Construire le moteur : course facile et beaucoup de volume en pompes et tractions.'},{name:'Développement',w:12,goal:'Allonger les séries, durcir le fractionné, commencer le porté lourd.'},{name:'Spécifique concours',w:16,goal:"Être prêt pour l'épreuve physique : explosivité, tractions lestées, simulations chronométrées."}];

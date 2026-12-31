@@ -5,10 +5,11 @@ function sheetDay(d){const pl=plan(d),s=sessOn(d),rs=runsOn(d),t=today();
  if(s)h+=`<p class="donel">✓ Faite${s.manual?' (hors app)':''} · ressenti ${esc(RPE[s.rpe]||'–')}${s.min?` · ${s.min} min`:''}${s.light?' · allégée':''}</p>${s.note?`<p class="s">${esc(s.note)}</p>`:''}`;
  h+=rs.map(r=>`<p class="s">${esc(KIND[r.kind]||'Course')} : ${r.km!=null?esc(nf(r.km))+' km':''}${r.min!=null?' · '+esc(nf(r.min,0))+' min':''}${r.hr?' · '+esc(r.hr)+' bpm':''}${r.km&&r.min?' · '+esc(mmss(r.min*60/r.km))+'/km':''}<button class="lk" data-a="delrun" data-id="${esc(r.id)}">Supprimer</button></p>`).join('');
  h+=freeOn(d).map(f=>`<p class="s"><b>Séance libre</b>${f.min?' · '+esc(f.min)+' min':''} · ${esc(RPE[f.rpe]||'')} : ${esc(f.text)}<button class="lk" data-a="delrun" data-id="${esc(f.id)}">Supprimer</button></p>`).join('');
+ if(pl&&pl.key!=='R'&&!s&&altOn(d).length)h+=`<p class="donel">✓ Journée validée avec une autre activité</p>`;
  if(pl&&pl.key!=='R'&&!s&&d<=t)h+=`<button class="btn sig" data-a="start" data-d="${d}">${d===t?'Commencer la séance':'Faire cette séance maintenant'}</button>`;
  if(pl&&pl.key!=='R'&&pl.key!=='T'&&!s&&d<=t)h+=`<button class="btn g" data-a="markdone" data-d="${d}">Je l'ai faite sans l'app</button>`;
  if(s)h+=`<button class="btn g" data-a="undo" data-d="${d}">Annuler la validation</button>`;
- if(d<=t)h+=`<button class="btn g" data-a="runlog" data-d="${d}">Ajouter une course ce jour-là</button><button class="btn g" data-a="free" data-d="${d}">Noter une séance libre</button>`;
+ if(d<=t)h+=`<button class="btn g" data-a="alt" data-d="${d}">J'ai fait autre chose</button>`;
  openSheet(h)}
 function sheetSet(){const A=S.set.adj;
  openSheet(`<h2>Réglages</h2><label class="fl"><span>Début du programme (un lundi, c'est mieux)</span><input type="date" id="st-start" value="${S.set.start}"></label>

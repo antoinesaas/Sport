@@ -84,7 +84,7 @@ const KA=[
 ['Armée','Quelle inscription figure sur les drapeaux de l\'armée française ?',['Honneur et Patrie','Liberté, Égalité, Fraternité','Pour la Patrie, l\'honneur et le droit','Valeur et discipline'],'« Pour la Patrie… » est la devise de la gendarmerie.'],
 ['Armée','Le « Mali », le « Sahel » et l\'opération Barkhane concernent…',['l\'Afrique','le Moyen-Orient','l\'Asie centrale','les Balkans'],'Barkhane s\'est déroulée au Sahel de 2014 à 2022.']];
 const NATO=['Alfa','Bravo','Charlie','Delta','Echo','Foxtrot','Golf','Hotel','India','Juliett','Kilo','Lima','Mike','November','Oscar','Papa','Quebec','Romeo','Sierra','Tango','Uniform','Victor','Whiskey','X-ray','Yankee','Zulu'];
-const natoQ=()=>{const i=ri(0,25),L=String.fromCharCode(65+i);return ri(0,1)?mcq('Armée',`Alphabet OTAN : quel mot correspond à la lettre ${L} ?`,NATO[i],shuf(NATO.filter((_,k)=>k!==i)).slice(0,3),`${L} = ${NATO[i]}.`):mcq('Armée',`Alphabet OTAN : « ${NATO[i]} » correspond à quelle lettre ?`,L,shuf('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(x=>x!==L)).slice(0,3),`${NATO[i]} = ${L}.`)};
+let natoQ=()=>{const i=ri(0,25),L=String.fromCharCode(65+i);return ri(0,1)?mcq('Armée',`Alphabet OTAN : quel mot correspond à la lettre ${L} ?`,NATO[i],shuf(NATO.filter((_,k)=>k!==i)).slice(0,3),`${L} = ${NATO[i]}.`):mcq('Armée',`Alphabet OTAN : « ${NATO[i]} » correspond à quelle lettre ?`,L,shuf('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(x=>x!==L)).slice(0,3),`${NATO[i]} = ${L}.`)};
 const WORDS={
  'joie':['joyeux','gai','heureux','radieux','enjoué','ravi','jovial','content'],'tristesse':['triste','morose','mélancolique','abattu','chagriné','maussade','déprimé'],
  'courage':['courageux','brave','intrépide','audacieux','vaillant','hardi'],'peur':['craintif','peureux','timoré','effrayé','apeuré','anxieux'],
@@ -115,14 +115,14 @@ const MAT=[()=>{const r=[0,1,2].map(()=>{const a=ri(2,15),b=ri(2,15);return[a,b,
 const CALC2=[
  ()=>{const d=[6,8,9,10,12,15][ri(0,5)],t=[30,40,45,50,60][ri(0,4)],v=Math.round(d/(t/60)*10)/10;return mcq('Calcul',`Tu parcours ${d} km en ${t} min. Quelle est ta vitesse moyenne ?`,fr(v)+' km/h',[fr(Math.round((v+2)*10)/10)+' km/h',fr(Math.round(d/t*100)/10)+' km/h',fr(Math.round((v-1.5)*10)/10)+' km/h'],`Vitesse = distance ÷ temps en heures : ${d} ÷ ${fr(t/60)} = ${fr(v)} km/h.`,{t:40})},
  ()=>{const p=ri(2,9)*10,x=[10,15,20,25,30][ri(0,4)],n=p*(1+x/100);return mcq('Calcul',`Un prix de ${p} € augmente de ${x} %. Nouveau prix ?`,fr(n)+' €',[fr(p+x)+' €',fr(n+p/10)+' €',fr(p*x/100)+' €'],`${p} × ${fr(1+x/100)} = ${fr(n)} €.`,{t:35})},
- ()=>{const u=ri(2,6),pr=ri(3,9)*0.5,k=ri(7,12);const t=Math.round(pr*k*10)/10;return mcq('Calcul',`${u} cahiers coûtent ${fr(pr*u)} €. Combien coûtent ${k} cahiers ?`,fr(t)+' €',[fr(Math.round((t+pr)*10)/10)+' €',fr(Math.round((t-pr)*10)/10)+' €',fr(pr*u+k)+' €'],`Prix d'un cahier : ${fr(pr)} €, × ${k} = ${fr(t)} €.`,{t:40})},
+ ()=>{const u=ri(2,6),pr=ri(3,9)*0.5,k=ri(7,12);const t=Math.round(pr*k*10)/10;return mcq('Calcul',`${u} cahiers coûtent ${fr(pr*u)} €. Combien coûtent ${k} cahiers ?`,fr(t)+' €',[fr(Math.round((t+pr)*10)/10)+' €',fr(Math.round((t-pr)*10)/10)+' €',fr(pr*u+k)+' €',fr(Math.round((t+2*pr)*10)/10)+' €'],`Prix d'un cahier : ${fr(pr)} €, × ${k} = ${fr(t)} €.`,{t:40})},
  ()=>{const a=ri(120,480),b=ri(45,299);return mcq('Calcul',`${a} − ${b} = ?`,a-b,[a-b+10,a-b-1,a-b+1],'',{t:20})},
  ()=>{const d=[2,3,4,5][ri(0,3)],n=ri(1,d-1),v=d*ri(5,40);return mcq('Calcul',`${n}/${d} de ${v} = ?`,v*n/d,[v/d,v*n/d+d,v-v*n/d],`${v} ÷ ${d} × ${n} = ${v*n/d}.`,{t:25})},
  ()=>{const v=ri(9,15),d=[3,5,6,10][ri(0,3)],m=Math.round(d/v*60);return mcq('Calcul',`À ${v} km/h, combien de temps pour faire ${d} km (arrondi à la minute) ?`,m+' min',[(m+5)+' min',(m-4)+' min',Math.round(v/d*10)+' min'],`Temps = ${d} ÷ ${v} h × 60 = ${m} min.`,{t:40})}];
-const engQ=()=>{const[q,o,e]=ENG[ri(0,ENG.length-1)],s=shuf(o);return{cat:'Anglais',q,o:s,a:s.indexOf(o[0]),e,t:20}};
-const calcQ=()=>ri(0,1)?PSY[ri(6,9)]():CALC2[ri(0,CALC2.length-1)]();
-const logQ=()=>{const r=ri(0,9);return r<4?PSY[ri(0,5)]():r<8?SPA[ri(0,SPA.length-1)]():MAT[ri(0,1)]()};
-const knowQ=()=>ri(0,4)===0?natoQ():kq(ri(0,1)?KA[ri(0,KA.length-1)]:K[ri(0,K.length-1)]);
+let engQ=()=>{const[q,o,e]=ENG[ri(0,ENG.length-1)],s=shuf(o);return{cat:'Anglais',q,o:s,a:s.indexOf(o[0]),e,t:20}};
+let calcQ=()=>ri(0,1)?PSY[ri(6,9)]():CALC2[ri(0,CALC2.length-1)]();
+let logQ=()=>{const r=ri(0,9);return r<4?PSY[ri(0,5)]():r<8?SPA[ri(0,SPA.length-1)]():MAT[ri(0,1)]()};
+let knowQ=()=>ri(0,4)===0?natoQ():kq(ri(0,1)?KA[ri(0,KA.length-1)]:K[ri(0,K.length-1)]);
 function uniq(gen,n){const out=[],seen=new Set();let g=0;while(out.length<n&&g<n*8){g++;const q=gen();const k=q.q+'|'+(q.word||'')+'|'+q.o.join();if(!seen.has(k)){seen.add(k);out.push(q)}}return out}
 const FICHES={
  Calcul:{t:'Calcul mental et problèmes',p:['Multiplier par 5 : multiplie par 10 puis divise par 2 (48 × 5 = 480 ÷ 2 = 240).','Multiplier par 9 : × 10 puis retire le nombre (37 × 9 = 370 − 37 = 333).','Pourcentages : 10 % = diviser par 10. 5 % = la moitié de 10 %. 15 % = 10 % + 5 %. 25 % = un quart.','Augmenter de x % = multiplier par (1 + x/100). Baisser de 20 % = × 0,8.','Vitesse = distance ÷ temps (en heures). 15 min = 0,25 h, 20 min = 1/3 h, 45 min = 0,75 h.','Règle de trois : ramène toujours à 1 unité, puis multiplie.','Méthode : 10 min par jour, chrono en main. Vise la justesse d\'abord, la vitesse ensuite.']},

@@ -1,8 +1,8 @@
 "use strict";
 function sumB(b){switch(b.t){case'reps':return `${b.sets} × ${b.reps}${b.kg?` · +${b.kg} kg`:''}`;case'total':return `${b.total} au total`;case'iv':return b.desc;case'run':return `${b.min} min${b.kg?` · sac ${b.kg} kg`:''}`;case'chrono':return 'chronométré';case'max':return 'maximum';default:return 'à noter'}}
-function missed7(){const t=today();let n=0;for(let i=1;i<=7;i++){const d=addD(t,-i),pl=plan(d);if(pl&&pl.key!=='R'&&!sessOn(d))n++}return n}
+function missed7(){const t=today();let n=0;for(let i=1;i<=7;i++){const d=addD(t,-i),pl=plan(d);if(pl&&pl.key!=='R'&&!doneOn(d))n++}return n}
 function surpriseDue(){const qs=logs('quiz').map(l=>l.date).sort(),t=today();if(qs.includes(t))return false;const last=qs[qs.length-1],gap=last?diffD(last,t):99;return gap>=4||(gap>=2&&hash(t)%2===0)}
-function adherence(){const t=today();let due=0,done=0;for(let d=S.set.start;d<=t;d=addD(d,1)){const pl=plan(d);if(!pl||pl.key==='R')continue;const s=sessOn(d);if(d<t||s)due++;if(s)done++}return{due,done}}
+function adherence(){const t=today();let due=0,done=0;for(let d=S.set.start;d<=t;d=addD(d,1)){const pl=plan(d);if(!pl||pl.key==='R')continue;const s=doneOn(d);if(d<t||s)due++;if(s)done++}return{due,done}}
 
 /* ---------- adaptation ---------- */
 function adapt(pl,res,rpe){const A=S.set.adj,out=[];
@@ -17,6 +17,7 @@ function tips(){const t=today(),W=where(t),o=[];
  const low=logs('session').filter(s=>diffD(s.date,t)<=3&&diffD(s.date,t)>=0&&s.energy&&s.energy<=2);
  if(low.length)o.push("Ton énergie était basse ces derniers jours. Le sommeil passe avant tout : les séances peuvent être allégées. Si la fatigue dure, parles-en à un médecin.");
  if(W&&isDeload(W))o.push("Semaine allégée : c'est là que le corps progresse. N'ajoute rien.");
+ const big=logs('run').filter(r=>diffD(r.date,t)>=0&&diffD(r.date,t)<=2&&(r.km||0)>=20)[0];if(big)o.push(`${nf(big.km,1)} km ${fmt(big.date)} : grosse charge pour les jambes et les pieds. Prends la version allégée tant que tu te sens lourd.`);
  const m=missed7();if(W&&m>=3)o.push(`${m} séances manquées sur 7 jours. Pas de rattrapage en force : la prochaine séance est allégée par défaut.`);
  for(let i=0;i<=3;i++){const pl=plan(addD(t,i));if(pl&&pl.key==='T'){o.push(i===0?"Jour de test aujourd'hui. Échauffe-toi 10 min avant le premier maximum.":`Tests ${fmt(pl.d)} : garde de l'énergie la veille.`);break}}
  const nl=Object.keys(S.logs).length;if(nl>=8&&(!S.set.bk||diffD(S.set.bk,t)>=14))o.unshift('Pense à sauvegarder tes données : Réglages, puis « Enregistrer un fichier de sauvegarde ».');
