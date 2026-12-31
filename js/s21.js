@@ -24,15 +24,19 @@ const weights=()=>logs('weight').sort((a,b)=>a.date<b.date?-1:1);
 const kgOf=()=>{const w=weights();return w.length?w[w.length-1].kg:(S.set.body&&S.set.body.kg)||0};
 const bodyOk=()=>S.set.body&&S.set.body.h&&S.set.body.age&&kgOf();
 /* besoins du jour : métabolisme (Mifflin-St Jeor) × vie courante, + ce que coûte l'activité */
-function actKcal(d){const kg=kgOf(),t=today(),rs=runsOn(d),s=sessOn(d);let k=0;
+function actParts(d){const kg=kgOf(),t=today(),rs=runsOn(d),s=sessOn(d),o=[],add=(n,k,src)=>{if(k>0)o.push({n,k,src})};
  const per={run:.14,walk:.045,ruck:.07},cost=(kind,km,min)=>km?km*kg*({run:.95,walk:.5,ruck:.65}[kind]||.7):(min||0)*kg*(per[kind]||.1);
- for(const r of rs)k+=r.kcal||cost(r.kind,r.km,r.min);
- for(const f of freeOn(d))k+=(f.min||40)*kg*(f.act==='Vélo'?.09:.07);
- const est=(pl,res)=>{let x=['B','D','T'].includes(pl.key)?kg*3.8:0;if(!rs.length)for(const b of pl.B){const mn=res?(typeof res[b.id]==='number'?res[b.id]:0):b.t==='run'?b.min:b.t==='iv'?b.steps.reduce((a,z)=>a+z.s,0)/60:0;if(['run','int','wu','cd'].includes(b.id))x+=mn*kg*.13;else if(b.id==='walk')x+=mn*kg*.045;else if(b.id==='ruck')x+=mn*kg*.07}return x};
- if(s){const pl=plan(d);if(pl)k+=s.manual&&!rs.length?est(pl,null):est(pl,s.res||{})}
- else if(d===t&&!altOn(d).length){const pl=plan(d);if(pl&&pl.key!=='R')k+=est(pl,null)}
- return Math.min(3000,k)}
-function need(d){const b=S.set.body,kg=kgOf(),bmr=10*kg+6.25*b.h-5*b.age+(b.f?-161:5);return Math.round((bmr*1.45+actKcal(d))/50)*50}
+ for(const r of rs)add(`${KIND[r.kind]||'Course'}${r.km?' '+nf(r.km,2)+' km':r.min?' '+Math.round(r.min)+' min':''}`,r.kcal||cost(r.kind,r.km,r.min),r.kcal?'mesuré par ta montre':'estimé');
+ for(const f of freeOn(d))add(`${f.act||'Séance libre'}${f.min?' '+Math.round(f.min)+' min':''}`,(f.min||40)*kg*(f.act==='Vélo'?.09:.07),'estimé');
+ /* muscu : durée réelle si elle est plausible, sinon environ 55 min */
+ const est=(pl,res,min)=>{let x=['B','D','T'].includes(pl.key)?(min>=20&&min<=150?min:55)*kg*.067:0;if(!rs.length)for(const b of pl.B){const mn=res?(typeof res[b.id]==='number'?res[b.id]:0):b.t==='run'?b.min:b.t==='iv'?b.steps.reduce((a,z)=>a+z.s,0)/60:0;if(['run','int','wu','cd'].includes(b.id))x+=mn*kg*.13;else if(b.id==='walk')x+=mn*kg*.045;else if(b.id==='ruck')x+=mn*kg*.07}return x};
+ if(s){const pl=plan(d);if(pl)add(pl.title,s.manual&&!rs.length?est(pl,null):est(pl,s.res||{},s.min),'estimé')}
+ else if(d===t&&!altOn(d).length){const pl=plan(d);if(pl&&pl.key!=='R')add(pl.title,est(pl,null),'prévu, pas encore fait')}
+ return o}
+const actKcal=d=>Math.min(3000,actParts(d).reduce((a,x)=>a+x.k,0));
+const baseK=()=>{const b=S.set.body;return(10*kgOf()+6.25*b.h-5*b.age+(b.f?-161:5))*1.45};
+const need=d=>Math.round((baseK()+actKcal(d))/50)*50;
+ACT.needs=()=>{const d=today(),p=actParts(d),k=dSum(d,'k');openSheet(`<h2>Ton besoin aujourd'hui</h2><p class="kc"><b>${k0(need(d))}</b> <span>kcal environ</span></p><ul class="rows"><li><b>Ton corps et ta journée</b><span>${k0(baseK())} kcal</span></li>${p.map(x=>`<li><b>${esc(x.n)}<br><small class="m">${esc(x.src)}</small></b><span>+ ${k0(x.k)} kcal</span></li>`).join('')}<li><b>Déjà mangé</b><span>${k0(k)} kcal</span></li></ul>${p.length?'':'<p class="m s">Aucune activité comptée aujourd\'hui.</p>'}<p class="note">Chaque séance, course ou activité que tu enregistres est ajoutée toute seule. C'est une estimation, à 10 ou 15 % près.</p>`)};
 const k0=n=>nf(Math.round(n/10)*10,0);
 /* une journée compte dans la moyenne si au moins 2 repas sont notés */
 const fullDay=d=>mealsOn(d).filter(m=>mSum(m,'k')>0).length>=2;
@@ -44,7 +48,7 @@ function mealCard(){if(S.set.mealOff)return '';const d=today();
  const k=dSum(d,'k'),p=dSum(d,'p'),n=need(d),kg=kgOf(),w=weights(),wt=w[w.length-1],l=n-k,todo=mealsOn(d).filter(m=>m.img&&!(m.items||[]).length);
  const msg=!k?'Rien de noté pour l\'instant.':l>n*.1?`Encore environ ${k0(l)} kcal à manger.`:l>-n*.15?'Tu as assez mangé aujourd\'hui.':'Au-dessus de tes besoins du jour. Sur une seule journée, ça ne compte pas.';
  return `<section class="card" id="meals"><div class="top"><h2>Repas</h2><button class="lk" data-a="wsheet">${wt?`${nf(wt.kg,1)} kg · ${esc(fmt(wt.date))}`:'Noter mon poids'}</button></div>
- <p class="kc"><b>${k0(k)}</b> <span>sur ${k0(n)} kcal environ</span></p><div class="bar"><i style="width:${Math.min(100,k/n*100)}%"></i></div><p class="s">${msg} <span class="m">Protéines : ${Math.round(p)} g sur ${Math.round(kg*1.6)} g.</span></p>
+ <p class="kc"><b>${k0(k)}</b> <span>sur ${k0(n)} kcal environ</span><button class="lk" data-a="needs">Détail</button></p><div class="bar"><i style="width:${Math.min(100,k/n*100)}%"></i></div><p class="s">${msg} <span class="m">Protéines : ${Math.round(p)} g sur ${Math.round(kg*1.6)} g.</span></p>
  ${todo.map(m=>`<button class="lk" style="margin:2px 0 6px" data-a="meal" data-s="${m.slot}">Photo à compléter : ${esc(slotN(m.slot).toLowerCase())}</button>`).join('')}
  <div class="slots">${SLOTS.map(([s,t])=>{const m=S.logs[mealId(d,s)],v=m?mSum(m,'k'):0;return `<button data-a="meal" data-s="${s}" class="${v?'on':''}">${t}<b>${v?k0(v):'+'}</b></button>`}).join('')}</div>
  <div class="duo" style="margin-top:10px"><button class="btn" data-a="scan">Scanner</button><label class="btn g file">Photo du plat<input type="file" accept="image/*" capture="environment" data-plate></label></div></section>`}
